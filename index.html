@@ -12,11 +12,192 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0000AA">
+<meta name="theme-color" content="#1240e0">
 <title id="pageTitle">OSEBNI PRISTOP — jadranje.fotra.net</title>
 <meta id="pageDescription" name="description" content="Individualni tečaji jadranja, vzdrževanje plovil in skiperiranje/transfer. Odjadraj v neznano — z osebnim pristopom.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20fill='%230000AA'/%3E%3Cpath%20d='M12%203v10M12%204l5.5%208H12M4%2017h16l-2.5%204h-11z'%20fill='none'%20stroke='%23FFFF55'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20fill='%231240E0'/%3E%3Cpath%20d='M12%203v10M12%204l5.5%208H12M4%2017h16l-2.5%204h-11z'%20fill='none'%20stroke='%23FFFF55'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
+<!-- fotra-modern -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="fotra-modern">
+/* ==== FOTRA moderni dizajn (2026) — skupna plast za vse fotra.net strani ====
+   Bela podlaga, kobaltno modra, Space Grotesk naslovi + Inter besedilo,
+   svetla/temna tema po nastavitvah naprave. Prekrije stari DOS videz. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0d18);
+  --ink:light-dark(#0b1020,#e8ecf8);
+  --soft:light-dark(#4a5268,#a3abc2);
+  --line:light-dark(#dfe4f2,#1f2640);
+  --zone:light-dark(#eef2ff,#11172b);
+  --card:light-dark(#ffffff,#0f1426);
+  --blue:light-dark(#1240e0,#5b7cff);
+  --hero:light-dark(#1240e0,#0e1a52);
+  --accent:#ffe14d;
+  --good:light-dark(#0f8a4b,#4ade80);
+  --bad:light-dark(#d1343b,#ff6b6b);
+  /* stari DOS žetoni preslikani na nove */
+  --dos-blue:var(--bg);
+  --dos-blue-dark:var(--zone);
+  --cyan:var(--blue);
+  --cyan-dim:var(--line);
+  --white:var(--ink);
+  --yellow:var(--blue);
+  --grey:var(--soft);
+  --black:#0b1020;
+  --green:var(--good);
+  --red:var(--bad);
+  --bg-alt:var(--zone);
+  --border:var(--line);
+  --text:var(--ink);
+  --text-dim:var(--soft);
+  --text-faint:var(--soft);
+  --maxw:1180px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html,body{background:var(--bg) !important;color:var(--ink)}
+body{
+  font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  height:auto !important;min-height:100svh;display:block !important;
+}
+body::before,body::after,.crt-frame,.stars{display:none !important;content:none !important}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+p{color:var(--soft)}
+h1,h2,h3,h4,.ascii-title,.snake-title{
+  font-family:"Space Grotesk",Inter,sans-serif !important;font-weight:600 !important;
+  letter-spacing:-.02em !important;line-height:1.12;text-shadow:none !important;color:var(--ink);
+}
+h2{color:var(--ink) !important;font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px}
+body *:not(svg):not(svg *){font-family:inherit !important}
+button,input,select,textarea{font-family:Inter,system-ui,sans-serif}
+
+/* ---------- okvir strani (.screen) ---------- */
+.screen{border:0 !important;height:auto !important;min-height:0 !important;overflow:visible !important;padding:0 !important;display:block !important;background:transparent !important}
+.screen > *{max-width:none}
+.screen[hidden]{display:none !important}
+
+/* ---------- glava: lepljiva vrstica z logotipom ---------- */
+.titlebar{
+  position:sticky;top:0;z-index:100;margin:0 !important;width:auto !important;
+  display:flex;align-items:center;text-align:left !important;min-height:64px;
+  padding:0 max(5vw,16px) !important;border-bottom:1px solid var(--line) !important;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.titlebar-inner{display:flex;align-items:center;gap:12px;flex:1;max-width:var(--maxw) !important;margin:0 auto !important;padding:0 !important;width:100%}
+.titlebar .ascii-title{
+  display:flex;align-items:center;gap:10px;margin:0 !important;
+  font-size:20px !important;font-weight:700 !important;letter-spacing:-.02em !important;color:var(--ink) !important;line-height:1;white-space:nowrap;
+}
+.titlebar .ascii-title::before{
+  content:"F";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;
+  background:var(--blue);color:#fff;font-size:15px;flex:none;
+}
+.titlebar .sub{margin:0 !important;font-size:14px !important;letter-spacing:0 !important;color:var(--soft) !important;font-weight:500;padding-left:12px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlebar .sub .sep{color:var(--line);margin:0 .35em}
+.titlebar-controls{margin:0 0 0 auto !important;display:flex !important;align-items:center;gap:14px !important;position:static !important}
+.icon-links{display:inline-flex;align-items:center;gap:6px !important;position:static !important}
+.icon-links a{display:inline-grid !important;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--soft) !important;transition:background .15s,color .15s}
+.icon-links a:hover,.icon-links a:focus-visible{background:var(--zone);color:var(--blue) !important;transform:none !important}
+.icon-links a svg{width:20px !important;height:20px !important}
+.lang-toggle{display:flex !important;border:1px solid var(--line);border-radius:999px;padding:3px;position:static !important}
+.lang-btn{font:600 13px Inter,sans-serif !important;border:0 !important;background:none !important;color:var(--soft) !important;padding:6px 11px !important;border-radius:999px;cursor:pointer;letter-spacing:0 !important;line-height:1.2 !important}
+.lang-btn.active{display:inline-block !important;background:var(--ink) !important;color:var(--bg) !important}
+.lang-btn:hover:not(.active){color:var(--ink) !important}
+@media (max-width:640px){.titlebar .sub{display:none}.icon-links a{width:34px;height:34px}}
+
+/* ---------- gumbi, oznake ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:600 16px Inter,sans-serif !important;letter-spacing:0 !important;text-decoration:none;
+  padding:14px 22px !important;border-radius:10px !important;border:0 !important;cursor:pointer;
+  transition:filter .15s,background .15s,color .15s;
+}
+.btn-primary{background:var(--accent) !important;color:#0b1020 !important}
+.btn-primary:hover{filter:brightness(.95);background:var(--accent) !important;color:#0b1020 !important}
+.btn-ghost{background:transparent !important;color:var(--blue) !important;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.btn-ghost:hover{background:var(--zone) !important;color:var(--blue) !important}
+.eyebrow{font:600 15px Inter,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:var(--blue) !important}
+.eyebrow::before{background:var(--blue) !important;height:2px;border-radius:2px}
+.tag{border:0 !important;border-radius:999px !important;background:var(--zone) !important;color:var(--blue) !important;text-transform:none !important;letter-spacing:0 !important;font:500 14px Inter,sans-serif !important;padding:5px 11px !important}
+
+/* ---------- razdelki in kartice ---------- */
+.wrap{max-width:var(--maxw);padding-left:max(5vw,16px) !important;padding-right:max(5vw,16px) !important}
+@media (min-width:1300px){.wrap{padding-left:0 !important;padding-right:0 !important}}
+.section{padding:clamp(56px,7vw,96px) 0 !important;border-top:0 !important;border-bottom:0 !important}
+.section-head h2{margin-bottom:.35em}
+.section-head p{color:var(--soft)}
+.card{background:var(--card) !important;border:1px solid var(--line) !important;border-radius:16px !important;padding:26px !important}
+.icon-badge,.service-icon{border:0 !important;border-radius:12px !important;background:var(--zone) !important;color:var(--blue) !important}
+.card .card-link{color:var(--blue) !important;font-weight:600;text-decoration:none;font-size:15px}
+.card .card-link:hover{text-decoration:underline}
+.check-list svg,.credentials svg{color:var(--blue) !important}
+.credentials b{color:var(--ink) !important}
+.video-frame,.guide-photo{border:0 !important;border-radius:16px !important;overflow:hidden;background:#000}
+.guide-photo{background:var(--zone) !important}
+.video-caption{color:var(--soft) !important;font-size:15px !important}
+
+/* ---------- uvodni pas (hero) ---------- */
+.hero{background:var(--hero) !important;color:#fff;min-height:auto !important}
+.hero-scrim{background:linear-gradient(180deg,rgba(14,26,82,.15) 0%,rgba(18,64,224,.35) 45%,rgba(14,26,82,.86) 100%) !important}
+.hero .wrap{padding-top:clamp(56px,8vw,104px) !important;padding-bottom:clamp(56px,8vw,104px) !important}
+.hero h1{color:#fff !important;font-size:clamp(40px,6vw,68px) !important;max-width:14ch}
+.hero h1 em{color:var(--accent) !important;font-style:normal}
+.hero p,.hero p.lead{color:rgba(255,255,255,.88) !important;font-size:clamp(17px,1.5vw,19px) !important}
+.hero .eyebrow{color:var(--accent) !important}
+.hero .eyebrow::before{background:var(--accent) !important}
+.hero .btn-ghost{color:#fff !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.1) !important}
+.stat-strip{border:1px solid rgba(255,255,255,.22) !important;border-radius:16px !important;background:rgba(255,255,255,.08) !important;backdrop-filter:blur(6px)}
+.stat-strip > div{border-left-color:rgba(255,255,255,.18) !important}
+.stat-strip .num{font:600 26px "Space Grotesk",sans-serif !important;color:#fff !important}
+.stat-strip .lbl{font-size:14px !important;text-transform:none !important;letter-spacing:0 !important;color:rgba(255,255,255,.78) !important}
+
+/* ---------- noga + ukazna vrstica ---------- */
+footer{background:var(--bg) !important;border-top:1px solid var(--line);color:var(--soft)}
+footer h4{color:var(--ink) !important;font-size:16px !important}
+footer a{color:var(--soft) !important}
+footer a:hover{color:var(--blue) !important}
+.foot-bottom{border-top-color:var(--line) !important;color:var(--soft) !important;font-size:14px !important}
+.foot-terminal,.statusbar{border-top:1px solid var(--line) !important;padding:28px 0 !important;margin:0 !important;background:var(--zone)}
+.foot-terminal > *,.statusbar-inner{max-width:var(--maxw);margin:0 auto;padding:0 max(5vw,16px)}
+.statusbar{display:block !important}
+.foot-email{font-weight:600;color:var(--blue) !important;margin-bottom:12px !important;font-size:15px !important}
+.term-log,.term-line{font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace !important;color:var(--soft) !important}
+.term-line{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.term-line:focus-within{border-color:var(--blue)}
+.prompt{color:var(--blue) !important;font-weight:600}
+.term-input{font:14px ui-monospace,"SF Mono",Menlo,Consolas,monospace !important;color:var(--ink) !important;caret-color:var(--blue) !important}
+
+/* ---------- igra Kača ---------- */
+.snake-overlay{background:color-mix(in srgb,#0b1020 70%,transparent) !important;backdrop-filter:blur(6px)}
+.snake-box{border:1px solid var(--line) !important;border-radius:20px !important;background:var(--card) !important;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.snake-titlebar{border-bottom-color:var(--line) !important}
+.snake-title{font-size:28px !important;color:var(--ink) !important;letter-spacing:-.02em !important}
+.snake-score{color:var(--blue) !important;font:600 14px Inter,sans-serif !important}
+#snakeCanvas{border:0 !important;border-radius:10px;background:#0b1020 !important}
+.dpad-btn{background:var(--zone) !important;color:var(--blue) !important;border:1px solid var(--line) !important;border-radius:12px !important;font-family:Inter,sans-serif !important}
+.dpad-btn:active{background:var(--blue) !important;color:#fff !important}
+.snake-status{border-top-color:var(--line) !important;color:var(--soft) !important;font:14px Inter,sans-serif !important}
+.snake-close{color:var(--soft) !important;font-family:Inter,sans-serif !important;font-size:18px !important;top:12px !important;right:12px !important}
+.snake-close:hover{color:var(--ink) !important}
+
+/* ---------- obrazci, harmonike, svetlobna galerija ---------- */
+input:not(.term-input),select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line) !important;border-radius:10px !important}
+input:not(.term-input):focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--blue) 35%,transparent);border-color:var(--blue) !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.stat-strip div div{border:0 !important;padding:0 !important}
+
+
+</style>
+<!-- /fotra-modern -->
 </head>
 <body>
 <div class="crt-frame" aria-hidden="true"></div>
